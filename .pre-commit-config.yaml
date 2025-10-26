@@ -1,0 +1,111 @@
+# See https://pre-commit.com for more information
+# See https://pre-commit.com/hooks.html for more hooks
+# See https://pre-commit.ci/#configuration
+
+ci:
+  autofix_prs: false
+  autoupdate_commit_msg: "chore: update pre-commit hooks"
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: "v4.5.0"
+    hooks:
+    - id: check-added-large-files
+      exclude: "tests/plotting/image_cache"
+      # Prevent giant files from being committed.
+    - id: check-ast
+      # Check whether files parse as valid Python.
+    - id: check-case-conflict
+      # Check for file name conflicts on case-insensitive file-systems.
+    - id: check-merge-conflict
+      # Check for files that contain merge conflict strings.
+    - id: debug-statements
+      # Check for debugger imports and py37+ `breakpoint()` calls in Python source.
+    - id: check-toml
+      # Check TOML file syntax.
+    - id: check-yaml
+      # Check YAML file syntax.
+    - id: end-of-file-fixer
+      # Makes sure files end in a newline and only a newline.
+      exclude_types: [svg]
+    - id: mixed-line-ending
+      # Replaces or checks mixed line ending.
+    - id: no-commit-to-branch
+      # Don't commit to main branch.
+    - id: trailing-whitespace
+      # Trims trailing whitespace.
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: "v0.1.14"
+    hooks:
+      - id: ruff
+        types: [file, python]
+        args: [--fix, --show-fixes]
+      - id: ruff-format
+        types: [file, python]
+
+  - repo: https://github.com/codespell-project/codespell
+    rev: "v2.2.6"
+    hooks:
+    - id: codespell
+      types_or: [python, markdown, rst]
+      additional_dependencies: [tomli]
+
+  - repo: https://github.com/adamchainz/blacken-docs
+    rev: "1.16.0"
+    hooks:
+      - id: blacken-docs
+        additional_dependencies: [black==23.*]
+
+  - repo: https://github.com/pre-commit/pygrep-hooks
+    rev: v1.10.0
+    hooks:
+      - id: python-check-blanket-noqa
+        # Enforce that all noqa annotations always occur with specific codes.
+      - id: python-check-blanket-type-ignore
+        # Enforce that "# type: ignore" annotations always occur with specific codes.
+      - id: python-check-mock-methods
+        # Prevent common mistakes of assert mck.not_called(), assert
+        # mck.called_once_with(...) and mck.assert_called.
+      - id: rst-backticks
+        # Detect common mistake of using single backticks when writing rst.
+      - id: rst-directive-colons
+        # Detect mistake of rst directive not ending with double colon.
+      - id: rst-inline-touching-normal
+        # Detect mistake of inline code touching normal text in rst.
+      - id: text-unicode-replacement-char
+        # Forbid files which have a UTF-8 Unicode replacement character.
+
+  - repo: https://github.com/aio-libs/sort-all
+    rev: "v1.2.0"
+    hooks:
+      - id: sort-all
+        types: [file, python]
+
+  - repo: https://github.com/abravalheri/validate-pyproject
+    rev: "v0.15"
+    hooks:
+      - id: validate-pyproject
+
+  - repo: https://github.com/python-jsonschema/check-jsonschema
+    rev: 0.27.3
+    hooks:
+      - id: check-dependabot
+      - id: check-github-workflows
+      - id: check-readthedocs
+
+  - repo: https://github.com/scientific-python/cookie
+    rev: 2023.12.21
+    hooks:
+      - id: sp-repo-review
+        additional_dependencies: ["repo-review[cli]"]
+        args: ["--ignore=MY100,PC140,PC180", "--show=errskip"]
+        # MyPy (MY)
+        # https://learn.scientific-python.org/development/guides/style/#MY100
+        # - MY100: Uses MyPy (pyproject config).
+        #
+        # Pre-commit (PC)
+        # https://learn.scientific-python.org/development/guides/style/#PC140
+        # - PC140: Uses mypy.
+        # https://learn.scientific-python.org/development/guides/style/#PC180
+        # - PC180: Uses prettier.
